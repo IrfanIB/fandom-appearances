@@ -1,9 +1,18 @@
+<<<<<<< HEAD
 ﻿name: AI Celebrity Appearance Scraper
 
 on:
   schedule:
     - cron: '0 */6 * * *' # Runs automatically every 6 hours
   workflow_dispatch: # Lets you click "Run workflow" manually anytime
+=======
+name: AI Celebrity Appearance Scraper
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+>>>>>>> d623100ac21d151516fa15aad0b8892e5b9bd482
 
 jobs:
   scrape:
