@@ -1,11 +1,11 @@
 ﻿'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
-export default function CelebrityPage() {
+function CelebrityContent() {
   const params = useParams();
   const slug = params.slug as string;
 
@@ -148,5 +148,13 @@ export default function CelebrityPage() {
         </section>
       </div>
     </main>
+  );
+}
+
+export default function CelebrityPage() {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-slate-950 text-slate-200 p-10"><p>Loading celebrity radar...</p></main>}>
+      <CelebrityContent />
+    </Suspense>
   );
 }
